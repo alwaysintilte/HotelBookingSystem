@@ -1,0 +1,31 @@
+TODO: реализованы:
+deluxeroom
+iroom
+recipient
+roombase
+roomtype
+standardroom
+suite
+inotification
+notificationmanager
+notificationtype
+ipricestrategy
+regularpricestrategy
+seasonalpricestrategy
+weekendpricestrategy
+emailnotification
+smsnotification
+booking
+hotelmanager
+roomfactory
+TODO: не реализованы:
+
+
+TODO задания: реализованы:
+1. Разные типы номеров с различной стоимостью
+3. Уведомления о бронированиях
+6. Применить паттерны Factory, Strategy и Observer
+2. Система скидок и расчет стоимости
+4. Поиск доступных номеров по критериям
+TODO задания: не реализованы:
+5. Разработать дополнительный тип комнаты и уведомления

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка - Управление отелем</title>
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+<div class="header">
+    <h1>Админ панель отеля</h1>
+    <div class="header-buttons">
+        <button onclick="showSection('add-room')">Добавить номер</button>
+        <button onclick="showSection('rooms')">Все номера</button>
+        <button onclick="showSection('statistics')">Статистика</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Добавление номера -->
+    <div id="add-room-section" class="section active">
+        <h2>Добавить номер</h2>
+        <div class="add-form">
+            <input type="text" id="roomNumber" placeholder="Номер комнаты">
+            <select id="roomType">
+                <option value="Standard">Стандарт</option>
+                <option value="Deluxe">Делюкс</option>
+                <option value="Suite">Люкс</option>
+                <option value="Family">Семейный</option>
+                <option value="Apartments">Апартаменты</option>
+            </select>
+            <button onclick="addRoom()">Добавить номер</button>
+        </div>
+    </div>
+
+    <!-- Все номера -->
+    <div id="rooms-section" class="section">
+        <h2>Все номера отеля</h2>
+        <table class="rooms-table">
+            <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Тип</th>
+                <th>Цена</th>
+                <th>Вместимость</th>
+                <th>Статус</th>
+            </tr>
+            </thead>
+            <tbody id="rooms-table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Статистика -->
+    <div id="statistics-section" class="section">
+        <h2>Статистика отеля</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Всего номеров</h3>
+                <div class="stat-number" id="total-rooms">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Свободно</h3>
+                <div class="stat-number" id="available-rooms">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Занято</h3>
+                <div class="stat-number" id="occupied-rooms">0</div>
+            </div>
+        </div>
+
+        <h3>Распределение по типам</h3>
+        <div id="type-stats" class="type-stats"></div>
+    </div>
+</div>
+
+<script src="scripts/admin.js"></script>
+</body>
+</html>

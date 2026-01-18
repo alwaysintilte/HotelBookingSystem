@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система бронирования отеля</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div class="header">
+    <h1>Система бронирования отеля</h1>
+    <div class="header-buttons">
+        <button onclick="showSection('search')">Поиск номеров</button>
+        <button onclick="showSection('bookings')">Мои брони</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Поиск номеров -->
+    <div id="search-section" class="section active">
+        <h2>Поиск номеров</h2>
+
+        <div class="search-controls">
+            <button onclick="showAllRooms()" class="control-btn">Показать все номера</button>
+            <button onclick="showAvailableRooms()" class="control-btn">Только свободные</button>
+        </div>
+
+        <div class="search-form">
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="ifAvailable" checked>
+                    Только свободные номера
+                </label>
+            </div>
+            <div class="form-group">
+                <label>Тип номера:</label>
+                <select id="search-roomType">
+                    <option value="">Все типы</option>
+                    <option value="Standard">Стандарт</option>
+                    <option value="Deluxe">Делюкс</option>
+                    <option value="Suite">Люкс</option>
+                    <option value="Family">Семейный</option>
+                    <option value="Apartments">Апартаменты</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Мин. цена:</label>
+                <input type="number" id="search-minPrice" placeholder="0" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Макс. цена:</label>
+                <input type="number" id="search-maxPrice" placeholder="10000" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Мин. вместимость:</label>
+                <input type="number" id="search-capacity" min="1" value="1">
+            </div>
+
+            <button onclick="searchRooms()" class="search-btn">Поиск</button>
+        </div>
+
+        <div id="search-results" class="rooms-list"></div>
+    </div>
+
+    <!-- Бронирование -->
+    <div id="booking-section" class="section">
+        <h2>Бронирование номера</h2>
+        <form id="booking-form" class="booking-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Номер комнаты:</label>
+                    <input type="text" id="roomNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>Дата заезда:</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label>Дата выезда:</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Стратегия цены:</label>
+                    <select id="priceStrategy" required>
+                        <option value="Regular">Обычная</option>
+                        <option value="Weekend">Выходные</option>
+                        <option value="Seasonal">Сезонная</option>
+                        <option value="Discount">Длительное проживание</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Имя и фамилия:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Уведомления:</label>
+                <div class="notifications">
+                    <label><input type="checkbox" name="notifications" value="Email" checked> Email</label>
+                    <label><input type="checkbox" name="notifications" value="SMS"> SMS</label>
+                    <label><input type="checkbox" name="notifications" value="Push"> Push</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="createBooking()" class="submit-btn">Создать бронь</button>
+        </form>
+    </div>
+
+    <div id="bookings-section" class="section">
+        <h2>Мои бронирования</h2>
+        <button onclick="loadBookings()" class="refresh-btn">Обновить список</button>
+        <div id="bookings-list" class="bookings-list"></div>
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения -->
+<div id="confirmation-modal" class="modal">
+    <div class="modal-content">
+        <h3>Подтверждение бронирования</h3>
+        <div id="booking-details" class="booking-details"></div>
+        <div class="modal-actions">
+            <button onclick="cancelBooking()" class="cancel-btn">Отмена</button>
+            <button onclick="confirmBooking()" class="confirm-btn">Подтвердить бронь</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2/lib/stomp.min.js"></script>
+<script src="scripts/script.js"></script>
+</body>
+</html>
